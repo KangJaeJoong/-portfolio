@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gong Mu - Freelance Video Creator</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS (v4 CDN) -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <style type="text/tailwindcss">
+    @theme {
+      --color-bg-main: #0c0c0c;
+      --color-bg-sub: #141414;
+      --color-bg-light: #f5f0e8;
+      --color-text-darkbg: #ede8df;
+      --color-text-lightbg: #1a1a1a;
+      --color-text-sub: #6b6560;
+      --color-point: #e07a30;
+      --color-point-sub: #c9973a;
+      --color-footer: #0a0a0a;
+      --font-sans: 'Inter', 'Noto Sans KR', sans-serif;
+    }
+  </style>
+  
+  <style>
+    body {
+      background-color: var(--color-bg-main);
+      color: var(--color-text-darkbg);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: normal;
+    }
+    
+    /* 스크롤바 숨김 */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* 페이드 인 애니메이션 (Framer Motion 대체) */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98), transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-point selection:text-white">
+
+  <!-- Navigation -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-6">
+    <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+      <a href="#" class="font-bold text-[0.9rem] tracking-normal">GONG MU</a>
+      
+      <nav class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="#works" class="hover:text-point transition-colors">Works</a>
+        <a href="#about" class="hover:text-point transition-colors">About</a>
+        <a href="#skills" class="hover:text-point transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-point transition-colors">Contact</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden text-text-darkbg">
+        <svg id="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-6 h-6">
+          <path d="M3 12h18M3 6h18M3 18h18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-bg-main border-t border-text-sub/20 py-4 px-6 flex flex-col gap-4 shadow-xl">
+      <a href="#works" class="py-2 hover:text-point">Works</a>
+      <a href="#about" class="py-2 hover:text-point">About</a>
+      <a href="#skills" class="py-2 hover:text-point">Skills</a>
+      <a href="#contact" class="py-2 hover:text-point">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center pt-20 overflow-hidden bg-bg-main">
+      <canvas id="particle-canvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+      <div class="container mx-auto px-6 md:px-12 relative z-10">
+        <div class="max-w-4xl">
+          <div class="fade-in" style="transition-delay: 0.2s;">
+            <span class="text-text-sub text-sm md:text-base font-medium mb-6 block">
+              Freelance Video Creator — Based in Seoul
+            </span>
+          </div>
+          
+          <h1 class="text-[clamp(4rem,12vw,10rem)] font-extrabold leading-[0.9] tracking-tight mb-8">
+            <div class="fade-in text-point" style="transition-delay: 0.4s;">Gong</div>
+            <div class="fade-in" style="transition-delay: 0.6s;">Mu</div>
+          </h1>
+          
+          <div class="fade-in" style="transition-delay: 0.8s;">
+            <p class="text-xl md:text-2xl text-text-darkbg/90 font-medium mb-12">
+              영상으로 브랜드를 움직입니다
+            </p>
+            <a href="#works" class="inline-flex items-center gap-2 px-8 py-4 border border-text-darkbg/30 hover:border-point hover:text-point transition-all duration-300 rounded-full text-sm font-bold tracking-wide uppercase">
+              Works 보기 <span class="text-lg leading-none">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-32 bg-bg-main relative overflow-hidden">
+      <div class="container mx-auto px-6 md:px-12 mb-12">
+        <h2 class="fade-in text-3xl md:text-4xl font-bold tracking-tight">Works</h2>
+      </div>
+      
+      <div id="works-scroll" class="flex overflow-x-auto hide-scrollbar cursor-grab active:cursor-grabbing px-6 md:px-12 pb-12">
+        <div class="flex items-center gap-4 md:gap-8 min-w-max">
+          <!-- Project 1 -->
+          <div class="fade-in group relative w-[80vw] md:w-[600px] lg:w-[800px] aspect-[2.35/1] overflow-hidden bg-bg-sub shrink-0">
+            <img src="https://picsum.photos/seed/brand/800/340" alt="Brand Story" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-point opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <h3 class="text-xl md:text-3xl font-bold mb-1">Brand Story</h3>
+              <p class="text-sm md:text-base text-text-darkbg/80">Corporate Film</p>
+            </div>
+          </div>
+          
+          <!-- Film Hole -->
+          <div class="flex flex-col justify-between h-full py-8 px-4 opacity-20 shrink-0">
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="fade-in group relative w-[80vw] md:w-[600px] lg:w-[800px] aspect-[2.35/1] overflow-hidden bg-bg-sub shrink-0" style="transition-delay: 0.1s;">
+            <img src="https://picsum.photos/seed/product/800/340" alt="Product Launch" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-point opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <h3 class="text-xl md:text-3xl font-bold mb-1">Product Launch</h3>
+              <p class="text-sm md:text-base text-text-darkbg/80">Commercial</p>
+            </div>
+          </div>
+
+          <!-- Film Hole -->
+          <div class="flex flex-col justify-between h-full py-8 px-4 opacity-20 shrink-0">
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+            <div class="w-3 h-4 border border-text-darkbg rounded-sm"></div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="fade-in group relative w-[80vw] md:w-[600px] lg:w-[800px] aspect-[2.35/1] overflow-hidden bg-bg-sub shrink-0" style="transition-delay: 0.2s;">
+            <img src="https://picsum.photos/seed/music/800/340" alt="Music Video" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-point opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <h3 class="text-xl md:text-3xl font-bold mb-1">Music Video</h3>
+              <p class="text-sm md:text-base text-text-darkbg/80">Music Video</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-bg-light text-text-lightbg relative overflow-hidden">
+      <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/4 pointer-events-none select-none">
+        <span class="text-[15rem] md:text-[30rem] font-black opacity-5 leading-none">G</span>
+      </div>
+      
+      <div class="container mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row justify-end">
+        <div class="md:w-1/2 lg:w-5/12">
+          <div class="fade-in">
+            <span class="text-point font-bold tracking-widest text-sm uppercase mb-4 block">About</span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-8 leading-tight tracking-tight">
+              브랜드를 움직이는<br/>영상 제작자
+            </h2>
+          </div>
+          
+          <div class="fade-in" style="transition-delay: 0.1s;">
+            <p class="text-lg md:text-xl text-text-lightbg/80 leading-relaxed mb-12 font-medium">
+              기업 홍보 영상, 광고, 뮤직비디오를 중심으로 활동하는 영상 디렉터입니다.<br class="hidden md:block"/>
+              기획부터 촬영, 편집, 컬러 그레이딩까지 전 과정을 일관된 퀄리티로 제공합니다.
+            </p>
+          </div>
+          
+          <div class="fade-in" style="transition-delay: 0.2s;">
+            <ul class="space-y-6 border-t border-text-lightbg/10 pt-8">
+              <li class="flex gap-8 items-start">
+                <span class="font-bold w-16 shrink-0">2018</span>
+                <span class="text-text-lightbg/80">영상 작업 시작</span>
+              </li>
+              <li class="flex gap-8 items-start">
+                <span class="font-bold w-16 shrink-0">2021</span>
+                <span class="text-text-lightbg/80">프리랜서 전향</span>
+              </li>
+              <li class="flex gap-8 items-start">
+                <span class="font-bold w-16 shrink-0">2024</span>
+                <span class="text-text-lightbg/80">연간 50편 이상 제작</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 bg-bg-sub">
+      <div class="container mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div class="fade-in group cursor-default">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-10 h-10 text-point mb-6 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(224,122,48,0.6)]">
+              <path d="M15 3h6v18h-6M9 3H3v18h6M15 8l-6 4 6 4V8z" />
+            </svg>
+            <h3 class="text-xl font-bold mb-1">영상 편집</h3>
+            <p class="text-sm text-text-sub font-medium mb-4">Video Editing</p>
+            <p class="text-sm text-text-darkbg/70">Premiere Pro · DaVinci Resolve</p>
+          </div>
+          
+          <div class="fade-in group cursor-default" style="transition-delay: 0.1s;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-10 h-10 text-point mb-6 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(224,122,48,0.6)]">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <h3 class="text-xl font-bold mb-1">모션 그래픽</h3>
+            <p class="text-sm text-text-sub font-medium mb-4">Motion Graphics</p>
+            <p class="text-sm text-text-darkbg/70">After Effects · Fusion</p>
+          </div>
+          
+          <div class="fade-in group cursor-default" style="transition-delay: 0.2s;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-10 h-10 text-point mb-6 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(224,122,48,0.6)]">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <h3 class="text-xl font-bold mb-1">촬영</h3>
+            <p class="text-sm text-text-sub font-medium mb-4">Cinematography</p>
+            <p class="text-sm text-text-darkbg/70">Sony FX3 · Blackmagic</p>
+          </div>
+          
+          <div class="fade-in group cursor-default" style="transition-delay: 0.3s;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-10 h-10 text-point mb-6 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(224,122,48,0.6)]">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10V2z" />
+            </svg>
+            <h3 class="text-xl font-bold mb-1">컬러 그레이딩</h3>
+            <p class="text-sm text-text-sub font-medium mb-4">Color Grading</p>
+            <p class="text-sm text-text-darkbg/70">DaVinci Resolve</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-40 bg-bg-main text-center relative">
+      <div class="container mx-auto px-6">
+        <div class="fade-in">
+          <h2 class="text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[1.1] tracking-tight mb-8">
+            Let’s Work<br/>Together
+          </h2>
+        </div>
+        
+        <div class="fade-in" style="transition-delay: 0.1s;">
+          <p class="text-lg md:text-xl text-text-sub mb-16 font-medium">
+            프로젝트 문의는 언제든지 환영합니다
+          </p>
+        </div>
+        
+        <div class="fade-in" style="transition-delay: 0.2s;">
+          <a href="mailto:hello@gongmu.com" class="text-2xl md:text-4xl font-bold text-point relative inline-block group pb-2">
+            hello@gongmu.com
+            <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-point transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        </div>
+        
+        <div class="fade-in mt-24 flex justify-center gap-8" style="transition-delay: 0.3s;">
+          <a href="#" class="text-text-sub hover:text-point transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-6 h-6"><path d="M4 4l16 16M4 20L20 4" /></svg>
+          </a>
+          <a href="#" class="text-text-sub hover:text-point transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-6 h-6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+          </a>
+          <a href="#" class="text-text-sub hover:text-point transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-6 h-6"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></svg>
+          </a>
+          <a href="#" class="text-text-sub hover:text-point transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="w-6 h-6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-11.5v7l6-3.5-6-3.5z" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-footer text-center py-8 relative">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-point to-transparent opacity-50"></div>
+    <p class="text-sm text-text-sub">© 2026 Gong Mu</p>
+  </footer>
+
+  <script>
+    // 1. Navigation Scroll & Mobile Menu
+    const header = document.getElementById('header');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-bg-main/90', 'backdrop-blur-md', 'py-4');
+        header.classList.remove('bg-transparent', 'py-6');
+      } else {
+        header.classList.add('bg-transparent', 'py-6');
+        header.classList.remove('bg-bg-main/90', 'backdrop-blur-md', 'py-4');
+      }
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuIcon.innerHTML = '<path d="M3 12h18M3 6h18M3 18h18" />';
+      } else {
+        menuIcon.innerHTML = '<path d="M18 6L6 18M6 6l12 12" />';
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.innerHTML = '<path d="M3 12h18M3 6h18M3 18h18" />';
+      });
+    });
+
+    // 2. Intersection Observer for Fade-in Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // 3. Works Section Horizontal Scroll (Drag & Wheel)
+    const worksScroll = document.getElementById('works-scroll');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    worksScroll.addEventListener('mousedown', (e) => {
+      isDown = true;
+      worksScroll.classList.add('active:cursor-grabbing');
+      startX = e.pageX - worksScroll.offsetLeft;
+      scrollLeft = worksScroll.scrollLeft;
+    });
+
+    worksScroll.addEventListener('mouseleave', () => {
+      isDown = false;
+      worksScroll.classList.remove('active:cursor-grabbing');
+    });
+
+    worksScroll.addEventListener('mouseup', () => {
+      isDown = false;
+      worksScroll.classList.remove('active:cursor-grabbing');
+    });
+
+    worksScroll.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - worksScroll.offsetLeft;
+      const walk = (x - startX) * 2;
+      worksScroll.scrollLeft = scrollLeft - walk;
+    });
+
+    worksScroll.addEventListener('wheel', (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        worksScroll.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    // 4. Particle Background Animation
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    let mouse = { x: -1000, y: -1000 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.r = Math.random() * 1.5 + 1;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.color = Math.random() > 0.5 ? '#e07a30' : '#c9973a';
+        this.opacity = Math.random() * 0.2 + 0.3;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          this.x -= dx * 0.02;
+          this.y -= dy * 0.02;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.opacity;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 25; i++) {
+      particles.push(new Particle());
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = particles[i].color;
+            ctx.globalAlpha = (150 - dist) / 150 * 0.3;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+  </script>
+</body>
+</html>
